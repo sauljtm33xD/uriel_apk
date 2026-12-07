@@ -243,12 +243,12 @@ fun procesarUriel(ctx: Context, orden: String): String {
                 ?: "(vacío)"
             "[ESTADO] Listado OK\n[ACCIÓN] listar_directorio\n[RESULTADO]\n$lista\n[NOTA] Workspace en tu celular"
         }
-        lower.contains("rea") || lower.contains("setup") ->
-            "[ESTADO] REA listo\n[ACCIÓN] referencia\n[RESULTADO] Comando para tu PC:\nnpx rea-agents setup\nRepo: github.com/morluto/rea\n[NOTA] Solo software con permiso"
         lower.contains("crear") || lower.contains("escribir") -> {
             File(dir, "hola.txt").writeText("Hola Saul soy URIEL v7.2\nFecha: $fecha\nCreado desde APK")
             "[ESTADO] Escrito\n[ACCIÓN] escribir_archivo hola.txt\n[RESULTADO] Creado en uriel_workspace/hola.txt\n[NOTA] Autorizado por Saul"
         }
+        lower.contains("rea") || lower.contains("setup") ->
+            "[ESTADO] REA listo\n[ACCIÓN] referencia\n[RESULTADO] Comando para tu PC:\nnpx rea-agents setup\nRepo: github.com/morluto/rea\n[NOTA] Solo software con permiso"
         lower.contains("posada") ->
             "[ESTADO] Posada\n[ACCIÓN] Recordar evento\n[RESULTADO] Viernes 11 Dic, 7PM\nCasa de Rey, Col Aurora, Priv Coronel Manuel Oyervides\n[NOTA] ¿Cuento contigo? Sí o No"
         else ->
